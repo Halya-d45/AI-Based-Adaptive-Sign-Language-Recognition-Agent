@@ -1,0 +1,14 @@
+# Core computer vision & hand landmark detection
+opencv-python
+mediapipe
+
+# Data handling & visualization
+numpy
+pandas
+matplotlib
+
+# Machine learning
+scikit-learn
+
+# Planned web backend (uncomment when ready)
+# flask
