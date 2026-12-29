@@ -1,0 +1,46 @@
+AI-Based Adaptive Sign Language Recognition Agent - Feature Analysis Summary
+===========================================================================
+Total extracted samples : 25085
+Detected-hand samples   : 22324 (88.99%)
+  - One-hand samples    : 11733 (46.77%)
+  - Two-hand samples    : 10591 (42.22%)
+No-hand (zero-padded)   : 2761 (11.01%)
+
+=== 1. File & Schema Verification ===
+  Training  : rows=18054 (expected 18054, match=True) | cols=130 (expected 130, match=True) | feature_dtypes=['float64'] | flags_binary=True
+              meta_dtypes={'image_path': 'str', 'label': 'str', 'hand1_present': 'int64', 'hand2_present': 'int64'}
+  Validation: rows=2470 (expected 2470, match=True) | cols=130 (expected 130, match=True) | feature_dtypes=['float64'] | flags_binary=True
+              meta_dtypes={'image_path': 'str', 'label': 'str', 'hand1_present': 'int64', 'hand2_present': 'int64'}
+  Testing   : rows=4561 (expected 4561, match=True) | cols=130 (expected 130, match=True) | feature_dtypes=['float64'] | flags_binary=True
+              meta_dtypes={'image_path': 'str', 'label': 'str', 'hand1_present': 'int64', 'hand2_present': 'int64'}
+
+=== 2. Hand Detection Distribution by Split ===
+  Training  : total=18054, 1-hand=8392 (46.48%), 2-hand=7726 (42.79%), no-hand=1936 (10.72%), detected=89.28%
+  Validation: total=2470, 1-hand=1164 (47.13%), 2-hand=999 (40.45%), no-hand=307 (12.43%), detected=87.57%
+  Testing   : total=4561, 1-hand=2177 (47.73%), 2-hand=1866 (40.91%), no-hand=518 (11.36%), detected=88.64%
+
+=== 3. Label Consistency ===
+  All splits contain exact A-Z labels : True
+  Training  : missing=[], extra=[], anomalies=[]
+  Validation: missing=[], extra=[], anomalies=[]
+  Testing   : missing=[], extra=[], anomalies=[]
+
+=== 4. Class Imbalance Analysis (max / min ratio) ===
+  Training_total      : min=642 (Y), max=700 (A,B,C,E,F,L,M,O,P,U,V), mean=694.4, std=11.9, ratio=1.09x
+  Training_detected   : min=503 (Z), max=698 (H), mean=619.9, std=64.5, ratio=1.39x
+  Validation_total    : min=74 (R), max=101 (J,Q,U), mean=95.0, std=9.9, ratio=1.36x
+  Validation_detected : min=56 (Y), max=98 (M,X), mean=83.2, std=10.0, ratio=1.75x
+  Testing_total       : min=87 (Y), max=200 (A,C,I,L,M,P,S,V,W,X), mean=175.4, std=33.4, ratio=2.30x
+  Testing_detected    : min=87 (Y), max=199 (X), mean=155.5, std=27.1, ratio=2.29x
+
+=== 5. Generated Reports & Plots ===
+  - reports/feature_analysis/feature_analysis_summary.txt
+  - reports/feature_analysis/class_distribution.csv
+  - reports/feature_analysis/hand_detection_distribution.csv
+  - reports/feature_analysis/feature_statistics.csv
+  - reports/feature_analysis/data_quality_report.txt
+  - reports/feature_analysis/plots/class_distribution_by_split.png
+  - reports/feature_analysis/plots/training_detected_class_balance.png
+  - reports/feature_analysis/plots/hand_detection_by_split.png
+  - reports/feature_analysis/plots/hand_detection_by_class.png
+  - reports/feature_analysis/plots/coordinate_distributions.png

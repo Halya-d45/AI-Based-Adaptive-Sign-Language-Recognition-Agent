@@ -1,0 +1,69 @@
+AI-Based Adaptive Sign Language Recognition Agent - Data Quality Report
+=====================================================================
+
+=== 1. Missing, Infinite & Invalid Values ===
+  Training  : meta_missing=0, feature_nan=0, +inf=0, -inf=0, invalid_hand_states=0
+  Validation: meta_missing=0, feature_nan=0, +inf=0, -inf=0, invalid_hand_states=0
+  Testing   : meta_missing=0, feature_nan=0, +inf=0, -inf=0, invalid_hand_states=0
+
+=== 2. Zero-Padding & Hand-Ordering Integrity ===
+  Training  : no_hand_nonzero=0, one_hand_h2_nonzero=0, one_hand_h1_all_zero=0, two_hand_h1_zero=0, two_hand_h2_zero=0, wrist_x_order_violations=0
+  Validation: no_hand_nonzero=0, one_hand_h2_nonzero=0, one_hand_h1_all_zero=0, two_hand_h1_zero=0, two_hand_h2_zero=0, wrist_x_order_violations=0
+  Testing   : no_hand_nonzero=0, one_hand_h2_nonzero=0, one_hand_h1_all_zero=0, two_hand_h1_zero=0, two_hand_h2_zero=0, wrist_x_order_violations=0
+
+=== 3. Coordinate Ranges (Present Hands Only) ===
+  Training  : XY=[-0.0629, 1.1284], outside [0,1]=2265/1001448 (0.23%), extreme(<-0.5 or >1.5)=0 | Z=[-0.8733, 0.4329] (mean=-0.1071, std=0.0914)
+  Validation: XY=[-0.0505, 1.0901], outside [0,1]=278/132804 (0.21%), extreme(<-0.5 or >1.5)=0 | Z=[-0.5861, 0.1846] (mean=-0.0955, std=0.0808)
+  Testing   : XY=[-0.0515, 1.1445], outside [0,1]=495/248178 (0.20%), extreme(<-0.5 or >1.5)=0 | Z=[-0.5549, 0.1836] (mean=-0.0952, std=0.0805)
+
+=== 4. Duplicate Feature Vectors (Detected-Hand Rows) ===
+  Exact cross-split duplicate 126-D feature vectors : 0
+  Training  : rows sharing identical 126-D vector within split = 0
+  Validation: rows sharing identical 126-D vector within split = 0
+  Testing   : rows sharing identical 126-D vector within split = 0
+
+=== 5. Low Detection Rate Classes (< 80% Overall) ===
+    - Class B: detected=75.58% (no-hand=244/999)
+    - Class D: detected=76.63% (no-hand=230/984)
+    - Class O: detected=73.57% (no-hand=264/999)
+    - Class V: detected=75.30% (no-hand=247/1000)
+    - Class Z: detected=74.50% (no-hand=240/941)
+
+=== 6. Mixed 1-Hand vs 2-Hand Classes (Minority >= 10% of Detected) ===
+    - Class A: 1-hand=220 (22.0%), 2-hand=757 (75.7%), no-hand=23 (2.3%)
+    - Class E: 1-hand=397 (41.8%), 2-hand=465 (49.0%), no-hand=87 (9.2%)
+    - Class F: 1-hand=332 (35.0%), 2-hand=574 (60.4%), no-hand=44 (4.6%)
+    - Class G: 1-hand=403 (41.0%), 2-hand=446 (45.4%), no-hand=134 (13.6%)
+    - Class H: 1-hand=200 (21.7%), 2-hand=723 (78.3%), no-hand=0 (0.0%)
+    - Class J: 1-hand=117 (12.3%), 2-hand=806 (85.0%), no-hand=25 (2.6%)
+    - Class K: 1-hand=289 (33.9%), 2-hand=545 (64.0%), no-hand=18 (2.1%)
+    - Class M: 1-hand=196 (19.6%), 2-hand=781 (78.1%), no-hand=23 (2.3%)
+    - Class N: 1-hand=621 (62.8%), 2-hand=241 (24.4%), no-hand=127 (12.8%)
+    - Class P: 1-hand=327 (32.7%), 2-hand=534 (53.4%), no-hand=139 (13.9%)
+    - Class Q: 1-hand=336 (35.7%), 2-hand=556 (59.0%), no-hand=50 (5.3%)
+    - Class R: 1-hand=560 (61.3%), 2-hand=352 (38.5%), no-hand=2 (0.2%)
+    - Class S: 1-hand=405 (40.5%), 2-hand=514 (51.5%), no-hand=80 (8.0%)
+    - Class W: 1-hand=588 (59.2%), 2-hand=244 (24.6%), no-hand=161 (16.2%)
+    - Class X: 1-hand=210 (21.1%), 2-hand=782 (78.4%), no-hand=5 (0.5%)
+    - Class Y: 1-hand=476 (59.1%), 2-hand=292 (36.3%), no-hand=37 (4.6%)
+    - Class Z: 1-hand=273 (29.0%), 2-hand=428 (45.5%), no-hand=240 (25.5%)
+
+=== 7. Split Detection-Rate Gaps (>= 15 percentage points) ===
+    - Class S: Training=99.1%, Validation=75.0%, Testing=75.5% (gap=24.1 pp)
+    - Class Y: Training=97.3%, Validation=73.7%, Testing=100.0% (gap=26.3 pp)
+
+=== 8. Recommendations Before Model Training ===
+  1. Exclude no-hand (all-zero) rows from supervised training and primary evaluation;
+     otherwise the classifier learns a meaningless all-zero pattern tied to classes with
+     high miss rates (e.g., O, Z, V, B, D). Handle no-hand frames at webcam inference
+     by simply skipping prediction when MediaPipe detects 0 hands.
+  2. Track both 'detected-only accuracy' and 'end-to-end coverage' (detection rate)
+     during evaluation so low-detection classes are reported transparently.
+  3. Address moderate class imbalance in detected Training samples using class_weight='balanced'
+     (for Logistic Regression / SVM / Random Forest) rather than duplicating rows.
+  4. Apply identical wrist-relative translation and scale normalization during both
+     training and real-time webcam inference, because raw image-normalized (x, y) values
+     depend heavily on hand position and distance from the camera.
+  5. Investigate mixed 1-hand vs 2-hand classes — a two-handed ISL sign where MediaPipe
+     occasionally misses one hand becomes a 1-hand vector, which can confuse classification.
+     Keeping hand1_present / hand2_present flags or training with augmentation can help.

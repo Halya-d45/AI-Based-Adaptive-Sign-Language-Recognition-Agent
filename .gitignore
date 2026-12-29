@@ -49,3 +49,6 @@ dataset/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Extracted landmark feature CSVs
+outputs/features/
